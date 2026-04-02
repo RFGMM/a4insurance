@@ -1,0 +1,62 @@
+---
+import { ViewTransitions } from 'astro:transitions';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import FinalCTA from '../components/FinalCTA.astro';
+import StickyQuote from '../components/StickyQuote.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  showFinalCTA?: boolean;
+}
+
+const {
+  title,
+  description = "Atlas Atlantic Assurance Agency – Trusted independent insurance solutions for businesses and families in Florida and beyond.",
+  showFinalCTA = true,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/assets/logosmall.png" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/assets/A4_logo400.png" />
+    <ViewTransitions />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <title>{title}</title>
+  </head>
+  <body class="bg-white text-navy font-sans antialiased min-h-screen flex flex-col overflow-x-hidden">
+    <Header />
+    <main class="flex-grow flex flex-col w-full">
+      <slot />
+    </main>
+    {showFinalCTA && <FinalCTA />}
+    <Footer />
+    <StickyQuote />
+
+    <script is:inline src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script is:inline>
+      document.addEventListener('astro:page-load', () => {
+        if (typeof AOS !== 'undefined') {
+          AOS.init({ once: true, duration: 700, offset: 80, easing: 'ease-out-cubic' });
+        }
+      });
+    </script>
+  </body>
+</html>

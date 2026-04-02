@@ -1,0 +1,34 @@
+HOW TO ENABLE PEDRO GALINDO ON THE TEAM PAGE
+==============================================
+
+Pedro Galindo is currently a commented-out placeholder on the Meet Our Team page.
+To enable his card in production, follow these steps:
+
+1. ADD HIS HEADSHOT IMAGE:
+   - Place his professional headshot at: /src/assets/team/Pedro_Galindo.png
+   - Also copy it to: /public/assets/team/Pedro_Galindo.png
+   - Recommended size: Square, at least 400x400px, .png format.
+
+2. UNCOMMENT HIS TEAM ENTRY:
+   - Open the file: /src/pages/meet-our-team.astro
+   - Find the commented-out block near line 30 that looks like:
+     // {
+     //   name: "Pedro Galindo",
+     //   role: "Sales Specialist",
+     //   image: "/assets/team/Pedro_Galindo.png",
+     //   featured: false,
+     // },
+   - Remove the // from each line so it becomes:
+     {
+       name: "Pedro Galindo",
+       role: "Sales Specialist",
+       image: "/assets/team/Pedro_Galindo.png",
+       featured: false,
+     },
+
+3. REBUILD AND DEPLOY:
+   - Run: npm run build
+   - Deploy via Netlify (push to repository or run Netlify CLI).
+
+4. VERIFY:
+   - Visit /meet-our-team and confirm Pedro's card appears correctly.

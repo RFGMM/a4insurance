@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Thank You | Atlas Atlantic Assurance Agency" showFinalCTA={false}>
+  <section class="min-h-[70vh] flex items-center justify-center bg-gray-50">
+    <div class="container mx-auto px-4 text-center max-w-xl" data-aos="fade-up">
+      <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-8">
+        <svg class="w-10 h-10 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <h1 class="text-3xl md:text-4xl font-black text-navy mb-4">Thank You!</h1>
+      <p class="text-lg text-gray-600 mb-8">Your submission has been received. A member of our team will be in touch with you shortly.</p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <a href="/" class="btn-primary">Back to Home</a>
+        <a href="/get-a-quote" class="btn-outline">Request Another Quote</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

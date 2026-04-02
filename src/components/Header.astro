@@ -1,0 +1,147 @@
+---
+const currentPath = Astro.url.pathname;
+
+const coveragesCommercial = [
+  { name: 'Commercial Property', href: '/commercial-property' },
+  { name: 'General Liability', href: '/general-liability' },
+  { name: 'Commercial Auto', href: '/commercial-auto' },
+  { name: 'Business Owner Packages', href: '/business-owner-packages' },
+  { name: 'Workers Compensation', href: '/workers-compensation' },
+  { name: 'Excess Liability', href: '/excess-liability' },
+  { name: 'Inland Marine', href: '/inland-marine' },
+  { name: 'Commercial Others', href: '/commercial-others' },
+];
+
+const coveragesPersonal = [
+  { name: 'Homeowners', href: '/homeowners' },
+  { name: 'Auto', href: '/auto' },
+  { name: 'Motorcycle', href: '/motorcycle' },
+  { name: 'Umbrella', href: '/umbrella' },
+  { name: 'Personal Others', href: '/personal-others' },
+];
+---
+
+<header class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-lg border-b border-gray-100 shadow-sm" id="site-header">
+  <div class="container mx-auto px-4 h-20 flex items-center justify-between">
+    <!-- Logo -->
+    <a href="/" class="flex items-center gap-3 flex-shrink-0" aria-label="Home">
+      <img src="/assets/logosmall.png" alt="Atlas Atlantic Assurance Agency" class="h-14 w-auto" />
+      <span class="text-xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-champagne-light to-champagne hidden sm:inline">A4 Insurance</span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold text-navy" aria-label="Main navigation">
+      
+      <!-- Coverages Mega Dropdown -->
+      <div class="group relative">
+        <button class="px-4 py-2 rounded hover:text-champagne transition-colors flex items-center gap-1" aria-haspopup="true">
+          Coverages
+          <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="absolute top-full left-1/2 -translate-x-1/2 mt-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+          <div class="bg-white rounded-xl shadow-2xl border border-gray-100 p-6 w-[520px] grid grid-cols-2 gap-6">
+            <div>
+              <span class="text-xs text-champagne uppercase tracking-widest font-bold block mb-3">Commercial Lines</span>
+              {coveragesCommercial.map(item => (
+                <a href={item.href} class="block py-1.5 text-gray-600 hover:text-champagne hover:pl-1 transition-all text-sm">{item.name}</a>
+              ))}
+            </div>
+            <div>
+              <span class="text-xs text-champagne uppercase tracking-widest font-bold block mb-3">Personal Lines</span>
+              {coveragesPersonal.map(item => (
+                <a href={item.href} class="block py-1.5 text-gray-600 hover:text-champagne hover:pl-1 transition-all text-sm">{item.name}</a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- About Us Dropdown -->
+      <div class="group relative">
+        <button class="px-4 py-2 rounded hover:text-champagne transition-colors flex items-center gap-1" aria-haspopup="true">
+          About Us
+          <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="absolute top-full left-1/2 -translate-x-1/2 mt-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+          <div class="bg-white rounded-xl shadow-2xl border border-gray-100 p-3 w-52">
+            <a href="/about-us" class="block px-4 py-2.5 rounded-lg text-gray-600 hover:text-champagne hover:bg-gray-50 transition-all text-sm">About Us</a>
+            <a href="/meet-our-team" class="block px-4 py-2.5 rounded-lg text-gray-600 hover:text-champagne hover:bg-gray-50 transition-all text-sm">Meet Our Team</a>
+          </div>
+        </div>
+      </div>
+
+      <a href="/contact-us" class="px-4 py-2 rounded hover:text-champagne transition-colors">Contact Us</a>
+      <a href="/careers" class="px-4 py-2 rounded hover:text-champagne transition-colors">Careers</a>
+
+      <a href="/get-a-quote" class="ml-3 btn-primary text-sm !py-2.5 !px-6">Get a Quote</a>
+    </nav>
+
+    <!-- Mobile Toggle -->
+    <button class="lg:hidden p-2 text-navy hover:text-champagne focus:outline-none" aria-label="Toggle menu" id="mobile-menu-btn">
+      <svg id="hamburger-icon" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+      <svg id="close-icon" class="w-7 h-7 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 shadow-xl max-h-[80vh] overflow-y-auto">
+    <div class="container mx-auto px-4 py-6 flex flex-col space-y-1 text-navy font-medium">
+      
+      <button class="flex justify-between items-center w-full py-3 border-b border-gray-50 font-semibold" id="mob-coverages-toggle">
+        Coverages
+        <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </button>
+      <div id="mob-coverages-panel" class="hidden pl-4 pb-2 space-y-1">
+        <span class="text-xs text-champagne uppercase tracking-widest font-bold block pt-2 pb-1">Commercial</span>
+        {coveragesCommercial.map(item => (
+          <a href={item.href} class="block py-2 text-gray-600 text-sm hover:text-champagne">{item.name}</a>
+        ))}
+        <span class="text-xs text-champagne uppercase tracking-widest font-bold block pt-3 pb-1">Personal</span>
+        {coveragesPersonal.map(item => (
+          <a href={item.href} class="block py-2 text-gray-600 text-sm hover:text-champagne">{item.name}</a>
+        ))}
+      </div>
+
+      <button class="flex justify-between items-center w-full py-3 border-b border-gray-50 font-semibold" id="mob-about-toggle">
+        About Us
+        <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </button>
+      <div id="mob-about-panel" class="hidden pl-4 pb-2 space-y-1">
+        <a href="/about-us" class="block py-2 text-gray-600 text-sm hover:text-champagne">About Us</a>
+        <a href="/meet-our-team" class="block py-2 text-gray-600 text-sm hover:text-champagne">Meet Our Team</a>
+      </div>
+
+      <a href="/contact-us" class="py-3 border-b border-gray-50 font-semibold">Contact Us</a>
+      <a href="/careers" class="py-3 border-b border-gray-50 font-semibold">Careers</a>
+      <a href="/get-a-quote" class="mt-4 btn-primary text-center">Get a Quote</a>
+    </div>
+  </div>
+</header>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    const hamburger = document.getElementById('hamburger-icon');
+    const closeIcon = document.getElementById('close-icon');
+
+    btn?.addEventListener('click', () => {
+      const open = menu?.classList.toggle('hidden');
+      hamburger?.classList.toggle('hidden');
+      closeIcon?.classList.toggle('hidden');
+    });
+
+    // Mobile accordion toggles
+    const setupToggle = (toggleId: string, panelId: string) => {
+      const toggle = document.getElementById(toggleId);
+      const panel = document.getElementById(panelId);
+      toggle?.addEventListener('click', () => {
+        panel?.classList.toggle('hidden');
+        const svg = toggle.querySelector('svg');
+        svg?.classList.toggle('rotate-180');
+      });
+    };
+    setupToggle('mob-coverages-toggle', 'mob-coverages-panel');
+    setupToggle('mob-about-toggle', 'mob-about-panel');
+  });
+</script>
